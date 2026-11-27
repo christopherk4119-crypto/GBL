@@ -8,6 +8,7 @@ export type Photo = { src: string; alt: string; width: number; height: number };
 
 export type ServicePage = {
   slug: string; // URL path without leading slash, e.g. "heating" or "heating/24-hour-furnace-repair"
+  updated: string; // YYYY-MM-DD the page content last really changed (sitemap <lastmod>). Bump it when you edit the page.
   name: string; // short name for cards, breadcrumbs and links
   serviceType: string; // schema.org Service.serviceType
   tone: "warm" | "cool";
@@ -23,6 +24,7 @@ export type ServicePage = {
   parent?: string; // hub slug, for spokes
   image: { src: string; alt: string; width?: number; height?: number };
   photos?: Photo[]; // real job photos, shown in a "Recent work" section
+  seeAlso?: { href: string; label: string }[]; // in-content links shown under the intro
   steps?: string[]; // "How the job runs", in order
   notes?: { heading: string; bullets: string[] }; // safety notes / what we don't do
   // Draft pages are written but NOT published (no route, sitemap, nav or links) until
@@ -38,6 +40,7 @@ const VAN = {
 const ALL_SERVICES: ServicePage[] = [
   {
     slug: "heating",
+    updated: "2026-11-27",
     name: "Heating",
     serviceType: "Furnace and boiler installation, repair and maintenance",
     tone: "warm",
@@ -46,6 +49,9 @@ const ALL_SERVICES: ServicePage[] = [
       "Furnace and boiler repair, installation and maintenance in Calgary for homes and businesses. Open 24 hours, 7 days. Call GBL HVAC LTD at 403-970-6988.",
     h1: "Heating & Furnace Service in Calgary",
     lede: "Furnace repair, new furnaces, boilers and tune-ups for Calgary homes and businesses. Open 24 hours, every day of the year.",
+    seeAlso: [
+      { href: "/ventilation/hrv", label: "HRV and air exchanger service" },
+    ],
     intro: [
       "Furnace dies on a January night? We pick up 24/7 and get your heat back on.",
     ],
@@ -140,6 +146,7 @@ const ALL_SERVICES: ServicePage[] = [
   },
   {
     slug: "heating/24-hour-furnace-repair",
+    updated: "2026-11-04",
     parent: "heating",
     name: "24 Hour Furnace Repair",
     serviceType: "Emergency furnace repair",
@@ -266,6 +273,7 @@ const ALL_SERVICES: ServicePage[] = [
   },
   {
     slug: "air-conditioning",
+    updated: "2026-11-27",
     name: "Air Conditioning",
     serviceType: "Air conditioning installation, repair and maintenance",
     tone: "cool",
@@ -274,6 +282,9 @@ const ALL_SERVICES: ServicePage[] = [
       "Central air conditioning repair, installation and tune-ups in Calgary for homes and businesses. Open 24/7. Call GBL HVAC LTD at 403-970-6988.",
     h1: "Air Conditioning in Calgary",
     lede: "AC repair, new central air and spring tune-ups for Calgary homes and businesses, so you're ready before the heat arrives.",
+    seeAlso: [
+      { href: "/ventilation/hrv", label: "HRV service for fresh air" },
+    ],
     intro: [
       "Calgary summers are short, but the hot stretches are real. Get your AC installed, fixed or tuned up before the heat hits.",
     ],
@@ -365,6 +376,7 @@ const ALL_SERVICES: ServicePage[] = [
   },
   {
     slug: "refrigeration",
+    updated: "2026-11-27",
     name: "Refrigeration",
     serviceType: "Commercial refrigeration and walk-in cooler service",
     tone: "cool",
@@ -373,6 +385,9 @@ const ALL_SERVICES: ServicePage[] = [
       "Walk-in cooler, freezer and commercial refrigeration repair in Calgary. Open 24/7 for restaurants, stores and businesses. Call 403-970-6988.",
     h1: "Commercial Refrigeration Repair in Calgary",
     lede: "Walk-in coolers, freezers and commercial refrigeration for Calgary restaurants, stores and businesses. Answered 24/7.",
+    seeAlso: [
+      { href: "/commercial", label: "commercial HVAC for the rest of your building" },
+    ],
     intro: [
       "A failing cooler means product on the line. We answer 24/7 for restaurants, stores and food businesses.",
     ],
@@ -485,6 +500,7 @@ const ALL_SERVICES: ServicePage[] = [
   },
   {
     slug: "ventilation",
+    updated: "2026-11-27",
     name: "Ventilation",
     serviceType: "Ventilation, air exchanger and ductwork service",
     tone: "cool",
@@ -493,6 +509,9 @@ const ALL_SERVICES: ServicePage[] = [
       "HRV and air exchanger service, ventilation and ductwork for Calgary homes and businesses. Cleaner, healthier air. Call GBL HVAC LTD, open 24/7.",
     h1: "Ventilation & Ductwork in Calgary",
     lede: "HRVs, ventilation and ductwork for cleaner, healthier air in Calgary homes and businesses.",
+    seeAlso: [
+      { href: "/ventilation/hrv", label: "HRV and air exchanger service" },
+    ],
     intro: [
       "Tight new homes trap moisture and stale air. Good ventilation swaps it for fresh air without wasting heat.",
     ],
@@ -564,16 +583,8 @@ const ALL_SERVICES: ServicePage[] = [
     ],
     faqs: [
       {
-        q: "What is an HRV and do I have one?",
-        a: "A heat recovery ventilator exchanges stale indoor air for fresh outdoor air while recovering heat. It's usually a box near the furnace with two insulated ducts running to the outside wall. Many newer Calgary homes have one.",
-      },
-      {
         q: "Why are my windows covered in condensation in winter?",
         a: "Usually indoor humidity is too high for the outdoor temperature, and the house isn't getting enough ventilation. Running an HRV correctly and using bathroom and kitchen fans normally helps. We can check whether your ventilation is working as it should.",
-      },
-      {
-        q: "How often should an HRV be serviced?",
-        a: "Filters and the core need regular cleaning, often every few months, according to the manufacturer's manual. A yearly professional check is a good idea, and it fits naturally with a furnace tune-up.",
       },
       {
         q: "Can you add ductwork for my basement development?",
@@ -593,6 +604,7 @@ const ALL_SERVICES: ServicePage[] = [
   },
   {
     slug: "water-heaters",
+    updated: "2026-11-04",
     name: "Water Heater",
     serviceType: "Water heater installation and repair",
     tone: "warm",
@@ -695,6 +707,7 @@ const ALL_SERVICES: ServicePage[] = [
   },
   {
     slug: "maintenance-plans",
+    updated: "2026-11-27",
     name: "Maintenance Plans",
     serviceType: "Seasonal HVAC maintenance and tune-ups",
     tone: "warm",
@@ -703,6 +716,11 @@ const ALL_SERVICES: ServicePage[] = [
       "Seasonal furnace and AC tune-ups in Calgary that prevent breakdowns and lower energy bills. Homes and commercial contracts. Call 403-970-6988.",
     h1: "Furnace & AC Maintenance in Calgary",
     lede: "Seasonal furnace and AC tune-ups that prevent breakdowns and help keep energy bills down. Homes and businesses.",
+    seeAlso: [
+      { href: "/heating/furnace-installation", label: "new furnace installation" },
+      { href: "/heating/boilers", label: "boiler service" },
+      { href: "/commercial", label: "commercial maintenance contracts" },
+    ],
     intro: [
       "Most breakdowns start small. A scheduled visit catches them before 2am in January.",
     ],
@@ -808,6 +826,7 @@ const ALL_SERVICES: ServicePage[] = [
   },
   {
     slug: "rooftop-units",
+    updated: "2026-11-27",
     name: "Rooftop Units",
     serviceType: "Commercial rooftop unit (RTU) repair, installation and maintenance",
     tone: "cool",
@@ -816,6 +835,9 @@ const ALL_SERVICES: ServicePage[] = [
       "Commercial rooftop unit (RTU) repair, replacement and maintenance in Calgary. Heating and cooling for businesses, answered 24/7. Call 403-970-6988.",
     h1: "Rooftop Unit Repair & Service in Calgary",
     lede: "Heating and cooling for stores, restaurants, offices and warehouses. Rooftop units repaired, replaced and maintained, with calls answered 24/7.",
+    seeAlso: [
+      { href: "/commercial", label: "all commercial HVAC and refrigeration services" },
+    ],
     intro: [
       "One box on the roof heats, cools and ventilates your building. When it quits, everyone feels it. We answer 24/7.",
     ],
@@ -934,6 +956,7 @@ const ALL_SERVICES: ServicePage[] = [
   },
   {
     slug: "refrigeration/walk-in-coolers-freezers",
+    updated: "2026-11-27",
     parent: "refrigeration",
     name: "Walk-In Coolers & Freezers",
     serviceType: "Walk-in cooler and walk-in freezer repair and maintenance",
@@ -1089,6 +1112,7 @@ const ALL_SERVICES: ServicePage[] = [
   },
   {
     slug: "refrigeration/ice-machines",
+    updated: "2026-11-04",
     parent: "refrigeration",
     name: "Ice Machines",
     serviceType: "Commercial ice machine repair and maintenance",
@@ -1212,6 +1236,7 @@ const ALL_SERVICES: ServicePage[] = [
   },
   {
     slug: "ventilation/hood-fans-make-up-air",
+    updated: "2026-11-04",
     parent: "ventilation",
     name: "Hood Fans & Make-Up Air",
     serviceType: "Kitchen hood fan and make-up air unit repair and maintenance",
@@ -1322,6 +1347,7 @@ const ALL_SERVICES: ServicePage[] = [
   },
   {
     slug: "heating/furnace-repair",
+    updated: "2026-11-27",
     parent: "heating",
     name: "Furnace Repair",
     serviceType: "Furnace repair",
@@ -1330,6 +1356,10 @@ const ALL_SERVICES: ServicePage[] = [
     description: "Furnace repair in Calgary for homes and businesses: igniters, flame sensors, blowers, pressure switches and more. Open 24/7. Call 403-970-6988.",
     h1: "Furnace Repair in Calgary",
     lede: "Furnace acting up? We find the real cause, explain it in plain language and fix it. Answered 24/7.",
+    seeAlso: [
+      { href: "/heating/furnace-installation", label: "furnace replacement and installation" },
+      { href: "/heating/boilers", label: "boiler repair and installation" },
+    ],
     intro: [
       "Most furnace problems come down to a handful of parts. We find the one that actually failed instead of guessing.",
     ],
@@ -1438,6 +1468,7 @@ const ALL_SERVICES: ServicePage[] = [
   },
   {
     slug: "heating/furnace-installation",
+    updated: "2026-11-04",
     parent: "heating",
     name: "Furnace Installation",
     serviceType: "Furnace installation and replacement",
@@ -1548,6 +1579,7 @@ const ALL_SERVICES: ServicePage[] = [
   },
   {
     slug: "heating/boilers",
+    updated: "2026-11-04",
     parent: "heating",
     name: "Boilers",
     serviceType: "Hot water boiler repair and installation",
@@ -1648,6 +1680,7 @@ const ALL_SERVICES: ServicePage[] = [
   },
   {
     slug: "air-conditioning/ac-repair",
+    updated: "2026-11-04",
     parent: "air-conditioning",
     name: "AC Repair",
     serviceType: "Air conditioning repair",
@@ -1758,6 +1791,7 @@ const ALL_SERVICES: ServicePage[] = [
   },
   {
     slug: "air-conditioning/ac-installation",
+    updated: "2026-11-04",
     parent: "air-conditioning",
     name: "AC Installation",
     serviceType: "Central air conditioning installation",
@@ -1862,6 +1896,7 @@ const ALL_SERVICES: ServicePage[] = [
   },
   {
     slug: "water-heaters/hot-water-tank-replacement",
+    updated: "2026-11-04",
     parent: "water-heaters",
     name: "Hot Water Tank Replacement",
     serviceType: "Hot water tank replacement",
@@ -1959,6 +1994,7 @@ const ALL_SERVICES: ServicePage[] = [
   },
   {
     slug: "ventilation/hrv",
+    updated: "2026-11-04",
     parent: "ventilation",
     name: "HRVs & Air Exchangers",
     serviceType: "HRV and air exchanger service",
@@ -2067,6 +2103,7 @@ const ALL_SERVICES: ServicePage[] = [
   },
   {
     slug: "refrigeration/reach-in-freezer-repair",
+    updated: "2026-11-27",
     parent: "refrigeration",
     name: "Reach-In Freezer Repair",
     serviceType: "Reach-in freezer repair",

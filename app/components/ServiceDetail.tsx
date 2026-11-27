@@ -124,6 +124,20 @@ export default function ServiceDetail({ page }: { page: ServicePage }) {
               ))}
             </div>
 
+            {page.seeAlso && page.seeAlso.length > 0 && (
+              <p className="mt-4 text-white/80">
+                See also:{" "}
+                {page.seeAlso.map((l, i) => (
+                  <span key={l.href}>
+                    {i > 0 && " · "}
+                    <Link href={l.href} className="font-semibold text-ice underline-offset-4 hover:underline">
+                      {l.label}
+                    </Link>
+                  </span>
+                ))}
+              </p>
+            )}
+
             {/* At a glance */}
             <ul className="mt-6 flex flex-wrap gap-2">
               {["Open 24/7", "Talk directly to Quinn", "Homes & businesses", "Calgary & area"].map((chip) => (

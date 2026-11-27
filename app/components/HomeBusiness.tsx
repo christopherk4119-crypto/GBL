@@ -82,9 +82,16 @@ export default function HomeBusiness() {
                       </li>
                     ))}
                   </ul>
-                  <a href="#contact" className={`${isFlame ? "btn-flame" : "btn-ice"} mt-8 w-full sm:w-fit`}>
-                    {p.cta}
-                  </a>
+                  <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+                    <a href="#contact" className={`${isFlame ? "btn-flame" : "btn-ice"} w-full sm:w-fit`}>
+                      {p.cta}
+                    </a>
+                    {p.id === "commercial" && (
+                      <Link href="/commercial" className="font-bold text-ice underline-offset-4 hover:underline">
+                        See all commercial HVAC services
+                      </Link>
+                    )}
+                  </div>
                 </div>
               </Reveal>
             );
