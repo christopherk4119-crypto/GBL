@@ -1,6 +1,7 @@
 import Hero from "./components/Hero";
 import EmergencyBanner from "./components/EmergencyBanner";
 import Services from "./components/Services";
+import SymptomRouter from "./components/SymptomRouter";
 import HomeBusiness from "./components/HomeBusiness";
 import InstallRepairMaintain from "./components/InstallRepairMaintain";
 import WhyChoose from "./components/WhyChoose";
@@ -18,6 +19,7 @@ export default function Page() {
       <Hero />
       <EmergencyBanner />
       <Services />
+      <SymptomRouter />
       <HomeBusiness />
       <InstallRepairMaintain />
       <WhyChoose />

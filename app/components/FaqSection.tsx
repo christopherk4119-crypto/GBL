@@ -1,4 +1,5 @@
-import { ChevronDown } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import JsonLd from "./JsonLd";
 import type { Faq } from "@/lib/services";
 
@@ -28,6 +29,11 @@ export default function FaqSection({ faqs, heading = "Frequently Asked Questions
               <ChevronDown className="h-5 w-5 shrink-0 text-ice transition group-open:rotate-180" aria-hidden />
             </summary>
             <p className="mt-3 leading-relaxed text-white/80">{f.a}</p>
+            {f.link && (
+              <Link href={f.link.href} className="mt-3 inline-flex items-center gap-1.5 font-bold text-flame hover:text-flame-light">
+                {f.link.label} <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            )}
           </details>
         ))}
       </div>

@@ -2,7 +2,9 @@
 // Rules (see SEO-PLAYBOOK.md): one topic per page, real detail, no pricing claims,
 // no credential claims until the client confirms them, no doorway pages.
 
-export type Faq = { q: string; a: string };
+export type Faq = { q: string; a: string; link?: { href: string; label: string } };
+
+export type Photo = { src: string; alt: string; width: number; height: number };
 
 export type ServicePage = {
   slug: string; // URL path without leading slash, e.g. "heating" or "heating/24-hour-furnace-repair"
@@ -19,7 +21,8 @@ export type ServicePage = {
   faqs: Faq[];
   related: string[]; // slugs of related pages (cross-links)
   parent?: string; // hub slug, for spokes
-  image: { src: string; alt: string };
+  image: { src: string; alt: string; width?: number; height?: number };
+  photos?: Photo[]; // real job photos, shown in a "Recent work" section
   steps?: string[]; // "How the job runs", in order
   notes?: { heading: string; bullets: string[] }; // safety notes / what we don't do
   // Draft pages are written but NOT published (no route, sitemap, nav or links) until
@@ -132,7 +135,7 @@ const ALL_SERVICES: ServicePage[] = [
         a: "Yes. We replace old furnaces with high-efficiency units sized for your home. See our furnace installation page for how it works.",
       },
     ],
-    related: ["heating/24-hour-furnace-repair", "rooftop-units", "maintenance-plans", "water-heaters"],
+    related: ["heating/24-hour-furnace-repair", "rooftop-units", "maintenance-plans", "refrigeration"],
     image: VAN,
   },
   {
@@ -357,7 +360,7 @@ const ALL_SERVICES: ServicePage[] = [
         a: "We can check the condenser coil and fins after a hailstorm and tell you whether it needs repair or replacement.",
       },
     ],
-    related: ["rooftop-units", "maintenance-plans", "ventilation", "heating"],
+    related: ["rooftop-units", "maintenance-plans", "refrigeration", "heating"],
     image: VAN,
   },
   {
@@ -1025,6 +1028,15 @@ const ALL_SERVICES: ServicePage[] = [
         "Prop the door open to 'let it breathe'",
       ],
     },
+    // TODO: re-add the walk-in door photo (walk-in-cooler-repair-calgary-gbl-hvac.jpg) when re-uploaded
+    photos: [
+      {
+        src: "/images/walk-in-cooler-evaporator-repair-calgary.jpg",
+        alt: "Evaporator unit inside a walk-in cooler serviced by GBL HVAC in Calgary",
+        width: 1500,
+        height: 2000,
+      },
+    ],
     included: [
       "24/7 emergency walk-in calls",
       "Walk-in cooler repair",
@@ -1053,6 +1065,12 @@ const ALL_SERVICES: ServicePage[] = [
       {
         q: "Do you also service reach-ins and ice machines?",
         a: "Yes. We service reach-in coolers and freezers, display cases, prep tables and ice machines as well.",
+        link: { href: "/refrigeration/reach-in-freezer-repair", label: "Reach-in freezer repair" },
+      },
+      {
+        q: "Do you offer maintenance contracts for walk-ins?",
+        a: "Yes. We set up scheduled maintenance for walk-in coolers and freezers, timed around your opening hours, so problems get caught before they cost you product.",
+        link: { href: "/maintenance-plans", label: "Maintenance plans" },
       },
     ],
     related: ["refrigeration/ice-machines", "ventilation/hood-fans-make-up-air", "rooftop-units", "maintenance-plans"],
@@ -2034,6 +2052,114 @@ const ALL_SERVICES: ServicePage[] = [
       "heating",
       "air-conditioning",
     ],
+    image: VAN,
+  },
+  {
+    slug: "refrigeration/reach-in-freezer-repair",
+    parent: "refrigeration",
+    name: "Reach-In Freezer Repair",
+    serviceType: "Reach-in freezer repair",
+    tone: "cool",
+    title: "Reach-In Freezer Repair Calgary | Commercial 24/7",
+    description:
+      "Commercial reach-in freezer and cooler repair in Calgary: not freezing, frost build-up, door gaskets, noisy fans. Open 24/7. Call 403-970-6988.",
+    h1: "Reach-In Freezer Repair in Calgary",
+    lede: "Commercial reach-in freezers and coolers repaired for Calgary restaurants, cafés and stores. Answered 24/7.",
+    intro: [
+      "A reach-in freezer sits right on the line, so when it stops holding temperature, service slows down and product is at risk. We find the actual cause and get it back to temperature.",
+    ],
+    sections: [
+      {
+        heading: "Signs your reach-in needs service",
+        body: [],
+        bullets: [
+          "Not holding temperature, or slow to recover after busy periods",
+          "Frost or ice building up inside the cabinet or on the back panel",
+          "Water pooling under or around the unit",
+          "Compressor running non-stop",
+          "Loud, rattling or squealing fans",
+          "Doors not sealing, torn gaskets or sagging hinges",
+        ],
+      },
+      {
+        heading: "What we check",
+        body: [],
+        bullets: [
+          "Controller and thermostat: is it calling for cooling correctly",
+          "Evaporator fan: moves cold air through the cabinet",
+          "Condenser coil and fan: dirty coils are a top cause of warm boxes",
+          "Defrost heater, timer and termination: stops ice locking up the coil",
+          "Door gaskets and hinges: warm air leaks in through bad seals",
+          "Compressor, start components and refrigerant charge",
+        ],
+      },
+      {
+        heading: "Failing right now?",
+        body: [],
+        bullets: [
+          "Keep the doors shut as much as possible",
+          "Move high-value product to a working freezer or walk-in",
+          "Thermometer inside: frozen food should stay frozen solid",
+          "Call 403-970-6988: tell us the temperature and what it's doing",
+        ],
+      },
+      {
+        heading: "Keep it running",
+        body: [],
+        bullets: [
+          "Keep the condenser grille clean and clear of boxes",
+          "Leave space around the unit for airflow",
+          "Don't overload shelves so air can circulate inside",
+          "Check door gaskets and replace torn ones early",
+        ],
+      },
+    ],
+    steps: [
+      "Call any hour: tell us the unit, the temperature and the symptoms",
+      "Protect product: what to do while we're on the way",
+      "Diagnose: controls, fans, coils, defrost, gaskets, refrigeration",
+      "Repair and pull down to temperature",
+      "Prevent the next one: cleaning and maintenance advice",
+    ],
+    notes: {
+      heading: "Don't",
+      bullets: [
+        "Chip ice off the evaporator coil with tools. You can puncture it",
+        "Block the condenser grille or vents with boxes",
+      ],
+    },
+    included: [
+      "24/7 reach-in freezer and cooler calls",
+      "Controller and thermostat diagnosis",
+      "Evaporator and condenser fan repair",
+      "Defrost heater, timer and drain repair",
+      "Door gasket and hinge repair",
+      "Condenser coil cleaning",
+    ],
+    faqs: [
+      {
+        q: "Why isn't my reach-in freezer getting cold enough?",
+        a: "Common causes are a dirty condenser coil, a failed evaporator or condenser fan, a defrost problem icing up the coil, or doors that aren't sealing. We'll find which.",
+      },
+      {
+        q: "Why is there frost building up inside my freezer?",
+        a: "Usually warm, humid air getting in through a torn gasket or a door left open, or a defrost problem. Heavy frost blocks airflow and the cabinet warms up.",
+      },
+      {
+        q: "How often should the condenser coil be cleaned?",
+        a: "In a busy kitchen, check it regularly. Grease and dust build up fast, and a clogged coil makes the unit run hot and fail early.",
+      },
+      {
+        q: "Do you repair reach-in coolers too?",
+        a: "Yes. We repair reach-in coolers and freezers, prep tables and display cases.",
+      },
+      {
+        q: "Can you come out after hours?",
+        a: "Yes. We're open 24 hours, 7 days a week. Call 403-970-6988.",
+      },
+    ],
+    related: ["refrigeration/walk-in-coolers-freezers", "refrigeration/ice-machines", "refrigeration", "maintenance-plans"],
+    // TODO: swap to the reach-in freezer photo (reach-in-freezer-repair-calgary-two-door.jpg, 1200x1600) when re-uploaded
     image: VAN,
   },
 ];

@@ -101,11 +101,13 @@ export default function ServiceDetail({ page }: { page: ServicePage }) {
               <Image
                 src={page.image.src}
                 alt={page.image.alt}
-                width={1000}
-                height={750}
+                width={page.image.width ?? 1000}
+                height={page.image.height ?? 750}
                 priority
                 sizes="(min-width: 1024px) 40vw, 100vw"
-                className="aspect-[4/3] w-full rounded-3xl border border-white/10 object-cover shadow-2xl shadow-black/40"
+                className={`w-full rounded-3xl border border-white/10 object-cover shadow-2xl shadow-black/40 ${
+                  (page.image.height ?? 750) > (page.image.width ?? 1000) ? "mx-auto aspect-[4/5] max-w-md" : "aspect-[4/3]"
+                }`}
               />
             </div>
           </div>
@@ -168,6 +170,28 @@ export default function ServiceDetail({ page }: { page: ServicePage }) {
                 </section>
               ))}
             </div>
+
+            {page.photos && page.photos.length > 0 && (
+              <section className="mt-12">
+                <h2 className="text-2xl font-extrabold md:text-3xl">Recent work</h2>
+                <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                  {page.photos.map((ph) => (
+                    <figure key={ph.src} className="card overflow-hidden">
+                      <Image
+                        src={ph.src}
+                        alt={ph.alt}
+                        width={ph.width}
+                        height={ph.height}
+                        loading="lazy"
+                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        className="aspect-[3/4] w-full object-cover"
+                      />
+                      <figcaption className="p-3 text-sm text-white/75">{ph.alt}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </section>
+            )}
 
             {page.steps && (
               <section className="mt-12">

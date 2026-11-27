@@ -19,6 +19,7 @@ const COMMERCIAL = [
   "rooftop-units",
   "refrigeration",
   "refrigeration/walk-in-coolers-freezers",
+  "refrigeration/reach-in-freezer-repair",
   "refrigeration/ice-machines",
   "ventilation/hood-fans-make-up-air",
   "maintenance-plans",
