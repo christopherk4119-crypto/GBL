@@ -1028,8 +1028,19 @@ const ALL_SERVICES: ServicePage[] = [
         "Prop the door open to 'let it breathe'",
       ],
     },
-    // TODO: re-add the walk-in door photo (walk-in-cooler-repair-calgary-gbl-hvac.jpg) when re-uploaded
     photos: [
+      {
+        src: "/images/walk-in-cooler-evaporator-fans-calgary.jpg",
+        alt: "Close-up of a two-fan walk-in cooler evaporator serviced by GBL HVAC",
+        width: 1506,
+        height: 984,
+      },
+      {
+        src: "/images/walk-in-cooler-repair-calgary-gbl-hvac.jpg",
+        alt: "Walk-in cooler repair at a Calgary-area restaurant by GBL HVAC",
+        width: 1500,
+        height: 2000,
+      },
       {
         src: "/images/walk-in-cooler-evaporator-repair-calgary.jpg",
         alt: "Evaporator unit inside a walk-in cooler serviced by GBL HVAC in Calgary",

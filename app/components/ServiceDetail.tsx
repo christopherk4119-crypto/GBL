@@ -176,15 +176,15 @@ export default function ServiceDetail({ page }: { page: ServicePage }) {
                 <h2 className="text-2xl font-extrabold md:text-3xl">Recent work</h2>
                 <div className="mt-5 grid gap-4 sm:grid-cols-2">
                   {page.photos.map((ph) => (
-                    <figure key={ph.src} className="card overflow-hidden">
+                    <figure key={ph.src} className={`card overflow-hidden ${ph.width > ph.height ? "sm:col-span-2" : ""}`}>
                       <Image
                         src={ph.src}
                         alt={ph.alt}
                         width={ph.width}
                         height={ph.height}
                         loading="lazy"
-                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                        className="aspect-[3/4] w-full object-cover"
+                        sizes={ph.width > ph.height ? "(min-width: 1024px) 66vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
+                        className={`w-full object-cover ${ph.width > ph.height ? "aspect-[3/2]" : "aspect-[3/4]"}`}
                       />
                       <figcaption className="p-3 text-sm text-white/75">{ph.alt}</figcaption>
                     </figure>
